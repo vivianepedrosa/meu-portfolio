@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viviane Santos | Web Design Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0f1115;
+            --bg-card: #1c1f26;
+            --accent-blue: #1e3a8a;
+            --accent-blue-glow: #3b82f6;
+            --accent-copper: #c2785a; 
+            --text-white: #f8fafc;
+            --text-muted: #94a3b8;
+            --brand-gradient: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header / Navbar */
+        header.main-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 17, 21, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            z-index: 1000;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff 40%, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: 25px;
+            transition: var(--transition);
+        }
+
+        nav a:hover { color: var(--text-white); }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 5% 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 35px;
+            max-width: 540px;
+        }
+
+        .profile-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .avatar-placeholder {
+            width: 110px;
+            height: 110px;
+            background: var(--brand-gradient);
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .profile-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+        .profile-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 25px; }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 15px;
+            gap: 10px;
+            width: 100%;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-primary:hover { background: #20ba5a; transform: translateY(-2px); }
+        .btn-primary svg { width: 20px; height: 20px; fill: currentColor; }
+
+        /* Seção do Portfólio Hub */
+        .portfolio-section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .section-header p { color: var(--text-muted); font-size: 16px; }
+
+        /* Menu de Abas em Grid Responsivo */
+        .model-tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: var(--text-muted);
+            padding: 14px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover { border-color: rgba(255,255,255,0.2); color: var(--text-white); }
+        .tab-btn.active {
+            background: var(--brand-gradient);
+            color: var(--text-white);
+            border-color: transparent;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Container do Visualizador Embutido */
+        .model-display-container {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            min-height: 650px;
+            border: 4px solid var(--bg-card);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .model-wrapper { display: none; animation: fadeIn 0.4s ease-in-out forwards; }
+        .model-wrapper.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .model-wa-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        /* --- MODELO 1: CLINICA DE ESTÉTICA --- */
+        .m1-container { background-color: #fefcfb; color: #2d251e; padding: 45px 30px; font-family: 'Montserrat', sans-serif; }
+        .m1-hero { text-align: center; padding: 60px 20px; background: #bc9674; color: #fff; border-radius: 16px; margin-bottom: 40px; }
+        .m1-hero h1 { font-size: 34px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.5px; }
+        .m1-hero p { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.95; }
+        .m1-title { color: #8e6b4d; text-align: center; font-size: 24px; font-weight: 700; margin: 45px 0 25px 0; text-transform: uppercase; letter-spacing: 1px; }
+        .m1-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .m1-card { background: #fff; border-radius: 14px; padding: 30px; box-shadow: 0 6px 20px rgba(188,150,116,0.1); border: 1px solid rgba(188,150,116,0.15); display: flex; flex-direction: column; justify-content: space-between; }
+        .m1-card h4 { font-size: 18px; margin-bottom: 12px; color: #2d251e; font-weight: 700; }
+        .m1-card p { font-size: 13.5px; color: #5c5045; line-height: 1.6; margin-bottom: 20px; }
+        .m1-card ul { list-style: none; margin-bottom: 20px; font-size: 12.5px; color: #7c6d60; }
+        .m1-card ul li { margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+        .m1-card ul li::before { content: "✦"; color: #bc9674; }
+        .m1-btn { background: #bc9674; color: white; padding: 13px 20px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; width: 100%; border-radius: 6px; text-align: center; font-weight: 700; }
+        .m1-btn:hover { background: #a37f5f; }
+        .m1-pillares { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .m1-pillar-item { background: #f7f3ee; padding: 20px; border-radius: 10px; text-align: center; }
+        .m1-pillar-item h5 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: #8e6b4d; }
+        .m1-pillar-item p { font-size: 13px; color: #5c5045; }
+
+        /* --- MODELO 2: PSICOLOGIA CLÍNICA --- */
+        .m2-container { background-color: #f8fafc; color: #0f172a; padding: 50px 30px; font-family: 'Inter', sans-serif; }
+        .m2-hero { text-align: center; padding: 60px 20px; background: #1e3a8a; color: #fff; border-radius: 16px; margin-bottom: 45px; position: relative; }
+        .m2-hero .crp { position: absolute; top: 15px; right: 20px; font-size: 11px; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 20px; letter-spacing: 0.5px; }
+        .m2-hero h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+        .m2-hero p { font-size: 16px; color: #93c5fd; font-weight: 500; }
+        .m2-btn-cta { display: block; max-width: 340px; margin: 30px auto 0 auto; background: #c2410c; color: white; padding: 15px 28px; font-size: 14px; text-align: center; font-weight: 700; text-decoration: none; border-radius: 8px; box-shadow: 0 4px 12px rgba(194,65,12,0.2); transition: var(--transition); }
+        .m2-btn-cta:hover { background: #ea580c; transform: translateY(-1px); }
+        .m2-title { color: #1e3a8a; font-size: 24px; font-weight: 800; margin: 45px 0 25px 0; border-left: 5px solid #c2410c; padding-left: 12px; }
+        .m2-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
+        .m2-card { background: #fff; border-radius: 12px; padding: 25px; box-shadow: 0 4px 20px rgba(15,23,42,0.04); border: 1px solid #e2e8f0; }
+        .m2-card h4 { font-size: 17px; font-weight: 700; color: #1e3a8a; margin-bottom: 10px; }
+        .m2-card p { font-size: 13.5px; color: #475569; line-height: 1.6; }
+        .m2-statement { background: #f1f5f9; border-radius: 12px; padding: 30px; margin: 40px 0; border: 1px dashed #cbd5e1; }
+        .m2-statement h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #0f172a; }
+        .m2-statement p { font-size: 13.5px; color: #475569; line-height: 1.6; }
+
+        /* --- MODELO 3: BROWNIE --- */
+        .m3-container { background-color: #fdfaf7; color: #362216; padding: 40px 24px; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .m3-hero { text-align: center; padding: 40px 20px; background: #543310; color: #fff; border-radius: 12px; margin-bottom: 30px; }
+        .m3-hero h1 { font-size: 32px; margin-bottom: 8px; font-weight: 800; }
+        .m3-title { color: #543310; border-bottom: 2px solid #543310; padding-bottom: 8px; margin: 35px 0 20px 0; font-size: 22px; font-weight: 700; }
+        .m3-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+        .m3-card { background: #fff; border-radius: 12px; padding: 22px; display: flex; justify-content: space-between; gap: 15px; box-shadow: 0 4px 15px rgba(54,34,22,0.04); }
+        .m3-card h4 { font-size: 16px; color: #362216; margin-bottom: 4px; font-weight: 700; }
+        .m3-card p { font-size: 13px; color: #735a4c; line-height: 1.4; }
+        .m3-price { font-weight: 700; color: #d97706; font-size: 16px; white-space: nowrap; }
+        .m3-reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 20px 0; }
+        .m3-rev-card { background: #fff; padding: 20px; border-radius: 12px; border-left: 4px solid #d97706; box-shadow: 0 4px 15px rgba(54,34,22,0.03); }
+        .m3-rev-text { font-style: italic; font-size: 14px; margin-bottom: 8px; color: #362216; }
+        .m3-rev-author { font-size: 12px; font-weight: 700; color: #735a4c; }
+
+        /* --- MODELO 4: LOJA DE ROUPAS --- */
+        .m4-container { background-color: #fafafa; color: #111; padding: 40px 25px; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .m4-header { background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 20px 25px; border-radius: 14px; margin-bottom: 35px; box-shadow: 0 2px 12px rgba(0,0,0,0.02); border: 1px solid #eee; }
+        .m4-logo { font-weight: 800; font-size: 22px; letter-spacing: -0.5px; }
+        .m4-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 40px; }
+        .m4-feat-box { background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #eaeaea; text-align: center; }
+        .m4-feat-box h5 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+        .m4-feat-box p { font-size: 12px; color: #666; }
+        .m4-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .m4-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 25px rgba(0,0,0,0.04); border: 1px solid #eaeaea; display: flex; flex-direction: column; }
+        .m4-img { height: 260px; background: #f3f3f3; display: flex; align-items: center; justify-content: center; font-size: 50px; }
+        .m4-details { padding: 22px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .m4-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: #b27a5b; font-weight: 700; margin-bottom: 6px; }
+        .m4-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: #111; }
+        .m4-desc { font-size: 12.5px; color: #666; margin-bottom: 12px; line-height: 1.5; }
+        .m4-specs { font-size: 11px; color: #999; margin-bottom: 15px; background: #f9f9f9; padding: 6px 10px; border-radius: 4px; display: inline-block; }
+        .m4-price { font-size: 17px; color: #111; font-weight: 700; margin-bottom: 18px; }
+        .m4-btn { background: #111; color: #fff; padding: 13px; text-align: center; font-size: 13px; width: 100%; border-radius: 8px; text-decoration: none; font-weight: 700; letter-spacing: 0.5px; }
+        .m4-btn:hover { background: #222; }
+
+        /* --- MODELO 5: JOGO DA MEMÓRIA PREMIUM --- */
+        .m5-container { background-color: #0b0f17; color: #f8fafc; padding: 40px 24px; font-family: 'Plus Jakarta Sans', sans-serif; text-align: center; }
+        .m5-header h3 { font-size: 26px; font-weight: 800; background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; }
+        .m5-header p { font-size: 14px; color: #94a3b8; max-width: 440px; margin: 0 auto 20px auto; }
+        .m5-stats-panel { display: inline-flex; gap: 25px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); padding: 10px 24px; border-radius: 30px; margin-bottom: 25px; font-size: 14px; font-weight: 600; }
+        .m5-stats-panel span strong { color: #3b82f6; }
+        .m5-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 400px; margin: 0 auto; perspective: 1000px; }
+        .m5-card-flip { height: 85px; position: relative; transform-style: preserve-3d; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; }
+        .m5-card-flip.flipped { transform: rotateY(180deg); }
+        .m5-card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .m5-card-front { background: #161f30; border: 2px solid #23334e; color: #3b82f6; }
+        .m5-card-front::after { content: "⚡"; font-size: 20px; opacity: 0.6; }
+        .m5-card-back { background: #1e3a8a; border: 2px solid #3b82f6; transform: rotateY(180deg); }
+        .m5-card-flip.matched .m5-card-back { background: #065f46; border-color: #10b981; }
+        .m5-win-message { margin-top: 25px; font-size: 16px; font-weight: 700; color: #10b981; min-height: 24px; animation: pulse 1.5s infinite ease-in-out; }
+        @keyframes pulse { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; transform: scale(1.02); } }
+        .m5-btn-reset { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; border: none; padding: 12px 28px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 10px; transition: var(--transition); }
+
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; text-align: center; padding-top: 130px; gap: 35px; }
+            .hero-text h1 { font-size: 34px; }
+            header.main-header nav { display: none; }
+            .model-tabs { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .model-tabs { grid-template-columns: 1fr; }
+            .m5-board { max-width: 310px; gap: 8px; }
+            .m5-card-flip { height: 70px; }
+            .m5-card-face { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Viviane Santos</div>
+        <nav>
+            <a href="#home">Início</a>
+            <a href="#catalogo">Catálogo de Modelos</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>Crio Páginas de Alta Conversão que <span>Alavancam Negócios</span></h1>
+            <p>Desenvolvo Landing Pages completas, velozes e totalmente estruturadas para transformar visitantes em novos clientes diretamente no seu WhatsApp.</p>
+        </div>
+        
+        <div class="profile-card">
+            <div class="avatar-placeholder">👩‍💻</div>
+            <h3>Viviane Santos</h3>
+            <p>Web Designer & Especialista em Landing Pages</p>
+            <a href="https://wa.me/5521985192516?text=Olá Viviane! Analisei seu portfólio completo e quero fazer um orçamento de página." class="btn-primary" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.66.986 3.288 1.448 4.921 1.449 5.452 0 9.889-4.414 9.892-9.84.001-2.628-1.02-5.547-2.824-7.382l-1.44-.001zm-.002-.001z"/></svg>
+                Solicitar Orçamento
+            </a>
+        </div>
+    </section>
+
+    <section class="portfolio-section" id="catalogo">
+        <div class="section-header">
+            <h2>Explore Meus Modelos Prontos</h2>
+            <p>Alterne entre as abas abaixo para interagir e visualizar em tempo real o design estratégico para cada área.</p>
+        </div>
+
+        <div class="model-tabs">
+            <button class="tab-btn active" onclick="switchModel('brownie')">🍫 1. Brownie & Confeitaria</button>
+            <button class="tab-btn" onclick="switchModel('roupa')">🛍️ 2. Loja de Roupas</button>
+            <button class="tab-btn" onclick="switchModel('estetica')">✨ 3. Clínica de Estética</button>
+            <button class="tab-btn" onclick="switchModel('psicologia')">🧠 4. Psicologia Clínica</button>
+            <button class="tab-btn" onclick="switchModel('jogo')" style="border-color: rgba(59, 130, 246, 0.4);">🎮 5. Jogo Gamer UI</button>
+        </div>
+
+        <div class="model-display-container">
+            
+            <div id="model-brownie" class="model-wrapper active">
+                <div class="m3-container">
+                    <header class="m3-hero">
+                        <h1>Brownie do Chefe 🍫</h1>
+                        <p>O verdadeiro Brownie Artesanal, molhadinho e com aquela casquinha perfeita!</p>
+                    </header>
+                    <h3 class="m3-title">Mais Vendidos ✨</h3>
+                    <section class="m3-grid">
+                        <div class="m3-card">
+                            <div class="m3-item-info">
+                                <h4>Brownie Tradicional (Puro)</h4>
+                                <p>Pedaço generoso do nosso clássico brownie com massa 50% cacau e muito cremosa.</p>
+                            </div>
+                            <span class="m3-price">R$ 6,00</span>
+                        </div>
+                        <div class="m3-card">
+                            <div class="m3-item-info">
+                                <h4>Brownie Recheado com Nutella</h4>
+                                <p>Nosso tradicional brownie cortado ao meio e recheado com muita Nutella legítima.</p>
+                            </div>
+                            <span class="m3-price">R$ 9,50</span>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <div id="model-roupa" class="model-wrapper">
+                <div class="m4-container">
+                    <div class="m4-header">
+                        <div class="m4-logo">Aura Boutique 🛍️</div>
+                        <span style="font-size: 13px; font-weight: 700; color: #b27a5b;">Alfaiataria & Casual Premium</span>
+                    </div>
+
+                    <section class="m4-features">
+                        <div class="m4-feat-box">
+                            <h5>Envio para todo o país</h5>
+                            <p>Despacho em até 24h úteis com rastreio.</p>
+                        </div>
+                        <div class="m4-feat-box">
+                            <h5>Primeira troca grátis</h5>
+                            <p>Até 7 dias após o recebimento sem custos.</p>
+                        </div>
+                        <div class="m4-feat-box">
+                            <h5>Qualidade Rigorosa</h5>
+                            <p>Tecidos selecionados e costura reforçada.</p>
+                        </div>
+                    </section>
+
+                    <section class="m4-grid">
+                        <div class="m4-card">
+                            <div class="m4-img">👗</div>
+                            <div class="m4-details">
+                                <div>
+                                    <span class="m4-tag">Vestidos</span>
+                                    <h4>Vestido Midi Atenas</h4>
+                                    <p class="m4-desc">Modelagem fluida com lastex nas costas, decote em V sutil e caimento perfeito para eventos diurnos ou noturnos.</p>
+                                    <span class="m4-specs">Tecido: Linho Misto | Tam: P, M, G</span>
+                                    <p class="m4-price">R$ 189,90</p>
+                                </div>
+                                <a href="#" class="model-wa-btn m4-btn">Comprar via WhatsApp</a>
+                            </div>
+                        </div>
+                        <div class="m4-card">
+                            <div class="m4-img">🧥</div>
+                            <div class="m4-details">
+                                <div>
+                                    <span class="m4-tag">Alfaiataria</span>
+                                    <h4>Blazer Verona Estruturado</h4>
+                                    <p class="m4-desc">Corte acinturado moderno, lapela bem definida e forro em cetim macio. Ideal para elevar qualquer look básico.</p>
+                                    <span class="m4-specs">Tecido: Crepe Alfaiataria | Tam: M, G</span>
+                                    <p class="m4-price">R$ 249,00</p>
+                                </div>
+                                <a href="#" class="model-wa-btn m4-btn">Comprar via WhatsApp</a>
+                            </div>
+                        </div>
+                        <div class="m4-card">
+                            <div class="m4-img">👖</div>
+                            <div class="m4-details">
+                                <div>
+                                    <span class="m4-tag">Calças</span>
+                                    <h4>Pantalona Milão Fendas</h4>
+                                    <p class="m4-desc">Cintura alta com elástico traseiro confortável e fendas laterais discretas que trazem movimento e frescor.</p>
+                                    <span class="m4-specs">Tecido: Viscose Premium | Tam: P, M, G, GG</span>
+                                    <p class="m4-price">R$ 149,90</p>
+                                </div>
+                                <a href="#" class="model-wa-btn m4-btn">Comprar via WhatsApp</a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <div id="model-estetica" class="model-wrapper">
+                <div class="m1-container">
+                    <header class="m1-hero">
+                        <h1>Clínica Dolce Vita</h1>
+                        <p>Estética Avançada Avançada & Saúde Integrativa</p>
+                    </header>
+
+                    <section class="m1-pillares">
+                        <div class="m1-pillar-item">
+                            <h5>Avaliação Avançada</h5>
+                            <p>Análise detalhada antes de qualquer aplicação.</p>
+                        </div>
+                        <div class="m1-pillar-item">
+                            <h5>Biossegurança Total</h5>
+                            <p>Ambiente rigorosamente esterilizado e seguro.</p>
+                        </div>
+                        <div class="m1-pillar-item">
+                            <h5>Profissionais Certificadas</h5>
+                            <p>Especialistas em procedimentos injetáveis.</p>
+                        </div>
+                    </section>
+
+                    <h3 class="m1-title">Tratamentos Especializados 👑</h3>
+                    <section class="m1-grid">
+                        <div class="m1-card">
+                            <div>
+                                <h4>Limpeza de Pele Fotónica</h4>
+                                <p>Higienização profunda associada à aplicação de LED terapêutico azul e vermelho. Elimina microrganismos e acelera a regeneração celular.</p>
+                                <ul>
+                                    <li>Extração cuidadosa de comedões</li>
+                                    <li>Peeling de diamante incluso</li>
+                                    <li>Duração: 1h30</li>
+                                </ul>
+                            </div>
+                            <a href="#" class="model-wa-btn m1-btn">Agendar via WhatsApp</a>
+                        </div>
+                        <div class="m1-card">
+                            <div>
+                                <h4>Rejuvenescimento com Bioestimuladores</h4>
+                                <p>Aplicação estratégica de Sculptra ou Radiesse para redefinir o contorno facial e incentivar a produção natural de colágeno pelo próprio organismo.</p>
+                                <ul>
+                                    <li>Efeito natural e progressivo</li>
+                                    <li>Atenua flacidez severa</li>
+                                    <li>Resultados duram até 24 meses</li>
+                                </ul>
+                            </div>
+                            <a href="#" class="model-wa-btn m1-btn">Solicitar Orçamento</a>
+                        </div>
+                        <div class="m1-card">
+                            <div>
+                                <h4>Protocolo HydraGloss Labial</h4>
+                                <p>Super-hidratação profunda com microagulhamento superficial. Trata fissuras labiais, devolve o viço e proporciona um leve efeito volumizador imediato.</p>
+                                <ul>
+                                    <li>Enriquecido com Ácido Hialurônico</li>
+                                    <li>Sem agulhas injetáveis profundas</li>
+                                    <li>Indolor e efeito imediato</li>
+                                </ul>
+                            </div>
+                            <a href="#" class="model-wa-btn m1-btn">Agendar via WhatsApp</a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <div id="model-psicologia" class="model-wrapper">
+                <div class="m2-container">
+                    <header class="m2-hero">
+                        <div class="crp">Registo Profissional Ativo</div>
+                        <h1>Dra. Mariana Souza</h1>
+                        <p>Psicóloga Clínica | CRP 05/XXXXX<br>Especialista em Terapia Cognitivo-Comportamental (TCC)</p>
+                        <a href="#" class="model-wa-btn m2-btn-cta">Agendar Sessão de Triagem</a>
+                    </header>
+
+                    <h3 class="m2-title">Uma Abordagem Pautada na Ciência</h3>
+                    <p style="font-size: 14.5px; color: #475569; margin-bottom: 35px; max-width: 800px; line-height: 1.6;">
+                        A Terapia Cognitivo-Comportamental é uma abordagem focada no momento presente, estruturada e colaborativa. Trabalhamos juntos para identificar e reestruturar padrões de pensamento e comportamentos que geram sofrimento emocional, promovendo autonomia e bem-estar sustentável.
+                    </p>
+
+                    <h3 class="m2-title">Indicações Clínicas</h3>
+                    <section class="m2-grid">
+                        <div class="m2-card">
+                            <h4>Transtornos de Ansiedade e Pânico</h4>
+                            <p>Psicoterapia focada no manejo de crises agudas, dessensibilização sistemática de medos e regulação das respostas fisiológicas do corpo.</p>
+                        </div>
+                        <div class="m2-card">
+                            <h4>Esgotamento Crónico (Burnout)</h4>
+                            <p>Identificação de gatilhos corporativos e laborais, estabelecimento de limites saudáveis e reestruturação da rotina de autocuidado.</p>
+                        </div>
+                        <div class="m2-card">
+                            <h4>Desenvolvimento de Inteligência Emocional</h4>
+                            <p>Treino de assertividade, superação de padrões de autossabotagem e fortalecimento da autoestima sob pilares realistas.</p>
+                        </div>
+                    </section>
+
+                    <section class="m2-statement">
+                        <h4>🔒 Ética e Sigilo Profissional Garantidos</h4>
+                        <p>Todos os atendimentos seguem rigorosamente as diretrizes e o Código de Ética Profissional do Psicólogo. O ambiente virtual de atendimento utiliza chaves de criptografia ponta a ponta para proteger totalmente a sua privacidade.</p>
+                    </section>
+                </div>
+            </div>
+
+            <div id="model-jogo" class="model-wrapper">
+                <div class="m5-container">
+                    <div class="m5-header">
+                        <h3>Desafio de Memória Premium 🎮</h3>
+                        <p>Encontre os pares correspondentes! Desenvolvido com animações fluidas 3D e interface gamificada.</p>
+                    </div>
+                    <div class="m5-stats-panel">
+                        <span>Jogadas: <strong id="m5-moves">0</strong></span>
+                        <span>Pares: <strong id="m5-matches">0/8</strong></span>
+                    </div>
+                    <div class="m5-board" id="m5-gameBoard"></div>
+                    <div class="m5-win-message" id="m5-winMessage"></div>
+                    <button class="m5-btn-reset" onclick="initM5Game()">Reiniciar Desafio</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        function switchModel(modelName) {
+            const wrappers = document.querySelectorAll('.model-wrapper');
+            wrappers.forEach(w => w.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+
+            document.getElementById('model-' + modelName).classList.add('active');
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
+
+            if (modelName === 'jogo') {
+                initM5Game();
+            }
+        }
+
+        const m5Icons = ['🍫', '🛍️', '✨', '🧠', '🚀', '💎', '🔥', '💻'];
+        let m5CardsData = [...m5Icons, ...m5Icons];
+        let m5FlippedCards = [];
+        let m5MatchedCount = 0;
+        let m5MovesCount = 0;
+        let m5IsLockBoard = false;
+
+        function shuffleArray(array) { return array.sort(() => Math.random() - 0.5); }
+
+        function initM5Game() {
+            const board = document.getElementById('m5-gameBoard');
+            const winMessage = document.getElementById('m5-winMessage');
+            board.innerHTML = ''; winMessage.innerText = '';
+            m5FlippedCards = []; m5MatchedCount = 0; m5MovesCount = 0; m5IsLockBoard = false;
+            
+            document.getElementById('m5-moves').innerText = m5MovesCount;
+            document.getElementById('m5-matches').innerText = '0/8';
+
+            const shuffledIcons = shuffleArray([...m5CardsData]);
+
+            shuffledIcons.forEach((icon) => {
+                const cardEl = document.createElement('div');
+                cardEl.classList.add('m5-card-flip');
+                cardEl.dataset.icon = icon;
+
+                const frontFace = document.createElement('div'); frontFace.classList.add('m5-card-face', 'm5-card-front');
+                const backFace = document.createElement('div'); backFace.classList.add('m5-card-face', 'm5-card-back');
+                backFace.innerText = icon;
+
+                cardEl.appendChild(frontFace); cardEl.appendChild(backFace);
+                cardEl.addEventListener('click', handleM5CardClick);
+                board.appendChild(cardEl);
+            });
+        }
+
+        function handleM5CardClick() {
+            if (m5IsLockBoard) return;
+            if (this.classList.contains('flipped') || this.classList.contains('matched')) return;
+
+            this.classList.add('flipped');
+            m5FlippedCards.push(this);
+
+            if (m5FlippedCards.length === 2) {
+                m5MovesCount++;
+                document.getElementById('m5-moves').innerText = m5MovesCount;
+                checkM5Match();
+            }
+        }
+
+        function checkM5Match() {
+            const [card1, card2] = m5FlippedCards;
+            const isMatch = card1.dataset.icon === card2.dataset.icon;
+
+            if (isMatch) {
+                card1.classList.add('matched'); card2.classList.add('matched');
+                m5MatchedCount++;
+                document.getElementById('m5-matches').innerText = m5MatchedCount + '/8';
+                m5FlippedCards = [];
+
+                if (m5MatchedCount === 8) {
+                    setTimeout(() => { document.getElementById('m5-winMessage').innerText = '🎉 Excelente! Concluiu o desafio com sucesso!'; }, 300);
+                }
+            } else {
+                m5IsLockBoard = true;
+                setTimeout(() => {
+                    card1.classList.remove('flipped'); card2.classList.remove('flipped');
+                    m5FlippedCards = []; m5IsLockBoard = false;
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
